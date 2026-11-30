@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -16,11 +17,13 @@ namespace Bird.UI
 
         private Lobby currentLobby;
         private SteamNetworkManager networkManager;
+        private Action<Lobby> OnPasswordRequird;
 
-        public void Setup(Lobby lobby, SteamNetworkManager manager)
+        public void Setup(Lobby lobby, SteamNetworkManager manager, Action<Lobby> passwordCallback)
         {
             currentLobby = lobby;
             networkManager = manager;
+            OnPasswordRequird = passwordCallback;
 
             // 스팀 문패(Metadata)에서 텍스트를 읽어와 UI에 반영
             roomNameText.text = lobby.GetData("RoomName");
@@ -41,8 +44,8 @@ namespace Bird.UI
             bool isLocked = currentLobby.GetData("HasPassword") == "T";
             if (isLocked)
             {
-                // TODO: 팝업창 띄우기 로직 (비밀번호 검증용 Confirm 버튼 포함)
                 Debug.Log($"[{roomNameText.text}] 방은 비밀번호가 필요합니다. 팝업을 띄우세요.");
+                OnPasswordRequird?.Invoke(currentLobby);
             }
             else
             {

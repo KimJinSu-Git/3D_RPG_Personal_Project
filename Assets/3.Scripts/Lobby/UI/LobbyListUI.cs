@@ -13,6 +13,7 @@ namespace Bird.UI
         [SerializeField] private Transform contentRoot;     // Scroll View의 Content 오브젝트
         [SerializeField] private GameObject roomItemPrefab; // RoomItem 프리팹
         [SerializeField] private Button refreshButton;      // 새로고침 버튼
+        [SerializeField] private PasswordPopupUI passwordPopupUI;
 
         private void Start()
         {
@@ -38,7 +39,7 @@ namespace Bird.UI
                 RoomItemUI itemUI = itemObj.GetComponent<RoomItemUI>();
                 
                 // 데이터 세팅
-                itemUI.Setup(lobby, steamNetworkManager);
+                itemUI.Setup(lobby, steamNetworkManager, passwordPopupUI.Open);
             }
             
             Debug.Log($"방 목록 새로고침 완료: 총 {lobbies.Length}개의 방을 찾았습니다.");
